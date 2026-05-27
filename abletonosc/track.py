@@ -127,7 +127,9 @@ class TrackHandler(AbletonOSCHandler):
                     "duplicate_clip_to_arrangement: no clip at slot %d" %
                     int(clip_index))
                 return
-            track.duplicate_clip_to_arrangement(clip_slot, float(time_beats))
+            # Live's LOM signature is duplicate_clip_to_arrangement(Clip, time);
+            # passing the ClipSlot directly raises Boost.Python.ArgumentError.
+            track.duplicate_clip_to_arrangement(clip_slot.clip, float(time_beats))
         self.osc_server.add_handler(
             "/live/track/duplicate_clip_to_arrangement",
             create_track_callback(track_duplicate_clip_to_arrangement))
